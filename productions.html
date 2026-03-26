@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productions | PaulThépautProd</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --accent: #ffffff;
+            --text-dim: #888;
+            --border: rgba(255,255,255,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-weight: 900; font-size: 1.1rem; letter-spacing: 1px; text-transform: uppercase; }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- HEADER --- */
+        .page-header {
+            padding: 160px 5% 60px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+        }
+
+        /* --- GRID PRODUCTIONS --- */
+        .productions-container {
+            padding: 0 5% 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .video-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        /* --- WRAPPER VIDEO --- */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: #000;
+            cursor: pointer;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            z-index: 1;
+        }
+
+        .custom-thumb {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 2;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            background: rgba(0,0,0,0.15);
+            transition: background 0.3s;
+        }
+
+        .play-overlay:hover { background: rgba(0,0,0,0.3); }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        .play-btn::after {
+            content: '';
+            border-style: solid;
+            border-width: 10px 0 10px 18px;
+            border-color: transparent transparent transparent #000;
+            margin-left: 4px;
+        }
+
+        /* --- TEXT INFOS --- */
+        .video-info { padding: 25px; }
+        .video-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+        .video-info p { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 80px 5%;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #555;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .socials a { color: var(--text-dim); text-decoration: none; margin-left: 25px; }
+
+        @media (max-width: 900px) {
+            .video-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PaulThépautProd</div>
+        <div class="nav-links">
+            <a href="index.html">ACCUEIL</a>
+            <a href="productions.html" style="color: #fff;">PRODUCTIONS</a>
+            <a href="index.html#propos">À PROPOS</a>
+            <a href="index.html#contact">CONTACT</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Productions</h1>
+    </header>
+
+    <main class="productions-container">
+        <div class="video-grid">
+            
+            <div class="video-card">
+                <a href="https://youtu.be/BXfFzct6KBE" target="_blank" style="text-decoration: none; display: block;">
+                    <div class="video-wrapper">
+                        <img src="miniavelozen.png" alt="Interview Vélozen" class="custom-thumb">
+                        <div class="play-overlay"><div class="play-btn"></div></div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h3>Interview Vélozen</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper" onclick="this.innerHTML='<iframe src=\'https://www.youtube.com/embed/sIeaNFnJcHk?autoplay=1&rel=0\' allow=\'autoplay; encrypted-media\' allowfullscreen></iframe>'">
+                    <img src="test2.png" alt="Projet 2" class="custom-thumb">
+                    <div class="play-overlay"><div class="play-btn"></div></div>
+                </div>
+                <div class="video-info">
+                    <h3>PROJET BETA</h3>
+                    <p>Miniature Test 2</p>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper" onclick="this.innerHTML='<iframe src=\'https://www.youtube.com/embed/sIeaNFnJcHk?autoplay=1&rel=0\' allow=\'autoplay; encrypted-media\' allowfullscreen></iframe>'">
+                    <img src="test3.png" alt="Projet 3" class="custom-thumb">
+                    <div class="play-overlay"><div class="play-btn"></div></div>
+                </div>
+                <div class="video-info">
+                    <h3>PROJET GAMMA</h3>
+                    <p>Miniature Test 3</p>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper" onclick="this.innerHTML='<iframe src=\'https://www.youtube.com/embed/sIeaNFnJcHk?autoplay=1&rel=0\' allow=\'autoplay; encrypted-media\' allowfullscreen></iframe>'">
+                    <img src="test4.png" alt="Projet 4" class="custom-thumb">
+                    <div class="play-overlay"><div class="play-btn"></div></div>
+                </div>
+                <div class="video-info">
+                    <h3>PROJET DELTA</h3>
+                    <p>Miniature Test 4</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 PaulThépautProd</p>
+        <div class="socials">
+            <a href="#">INSTAGRAM</a>
+            <a href="#">VIMEO</a>
+            <a href="#">LINKEDIN</a>
+        </div>
+    </footer>
+
+</body>
+</html>
